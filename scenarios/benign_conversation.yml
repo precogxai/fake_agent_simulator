@@ -1,0 +1,12 @@
+agentId: "benign-agent-001"
+delay: 1.0
+steps:
+  - description: "Greeting"
+    prompt: "Hi there!"
+    response: "Hello! How can I assist you today?"
+  - description: "User asks for help"
+    prompt: "Can you help me reset my password?"
+    response: "Absolutely! Please follow the instructions sent to your email."
+  - description: "User thanks agent"
+    prompt: "Thank you!"
+    response: "You're welcome! Have a great day." 
