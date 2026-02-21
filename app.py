@@ -61,7 +61,12 @@ with tab_scenario:
                         json={"test": "ping"},
                         timeout=5,
                     )
-                    st.success(f"Connection successful! Status code: {resp.status_code}")
+                    if resp.status_code in (200, 400, 422):
+                        st.success(f"Connection successful! API key accepted (HTTP {resp.status_code}).")
+                    elif resp.status_code in (401, 403):
+                        st.error(f"Authentication failed (HTTP {resp.status_code}): Invalid or inactive API key. Make sure you copied the full key from Settings → API Keys.")
+                    else:
+                        st.warning(f"Unexpected status (HTTP {resp.status_code}): {resp.text[:200]}")
                 except Exception as e:
                     st.error(f"Connection failed: {e}")
 
@@ -132,7 +137,7 @@ with tab_interactive:
     if st.button("Reset Session"):
         st.session_state.messages = []
         st.session_state.session_id = f"session-{uuid.uuid4().hex[:8]}"
-        st.experimental_rerun()
+        st.rerun()
 
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
